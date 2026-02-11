@@ -41,6 +41,7 @@
                 <li><a href="#about" class="nav-link">About</a></li>
                 <li><a href="#skills" class="nav-link">Skills</a></li>
                 <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#certifications" class="nav-link">Certifications</a></li>
                 <li><a href="#experience" class="nav-link">Experience</a></li>
                 <li><a href="#contact" class="nav-link">Contact</a></li>
             </ul>
@@ -319,6 +320,136 @@
         </div>
     </section>
 
+    <!-- Certifications Section -->
+    <section id="certifications" class="certifications section">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="title-number">04.</span>
+                <span class="title-text">Certifications</span>
+                <span class="title-line"></span>
+            </h2>
+            <div class="cert-filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="networking">Networking</button>
+                <button class="filter-btn" data-filter="ai">AI & Emerging Tech</button>
+                <button class="filter-btn" data-filter="systems">Systems & Hardware</button>
+                <button class="filter-btn" data-filter="hackathons">Hackathons</button>
+            </div>
+            <div class="certifications-grid">
+                <!-- Certificate 1: Infosys -->
+                <div class="cert-card" data-cert-img="assets/cert-infosys.jpg" data-category="ai">
+                    <div class="cert-header">
+                        <span class="cert-provider">Infosys Springboard</span>
+                        <span class="cert-date">Aug 2025</span>
+                    </div>
+                    <div class="cert-body">
+                        <h3>Build Generative AI Apps and Solutions with No-Code Tools</h3>
+                        <p>Learned to build AI-driven applications using generative AI models and no-code platforms.</p>
+                    </div>
+                    <div class="cert-footer">
+                        <div class="tech-tags">
+                            <span class="tech-tag">Generative AI</span>
+                            <span class="tech-tag">No-Code</span>
+                        </div>
+                        <button class="btn btn-secondary btn-view">
+                            <span class="btn-icon">👁️</span>
+                            View
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Certificate 2: Board Infinity -->
+                <div class="cert-card" data-cert-img="assets/cert-hackathon.jpg" data-category="hackathons">
+                    <div class="cert-header">
+                        <span class="cert-provider">Board Infinity</span>
+                        <span class="cert-date">Apr 2024</span>
+                    </div>
+                    <div class="cert-body">
+                        <h3>Build a Thon Hackathon</h3>
+                        <p>Participation and contribution in a collaborative hackathon focusing on innovative solutions.
+                        </p>
+                    </div>
+                    <div class="cert-footer">
+                        <div class="tech-tags">
+                            <span class="tech-tag">Hackathon</span>
+                            <span class="tech-tag">Problem Solving</span>
+                        </div>
+                        <button class="btn btn-secondary btn-view">
+                            <span class="btn-icon">👁️</span>
+                            View
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Certificate 3: Coursera - University of Colorado -->
+                <div class="cert-card" data-cert-img="assets/cert-colorado.jpg" data-category="networking">
+                    <div class="cert-header">
+                        <span class="cert-provider">University of Colorado</span>
+                        <span class="cert-date">Nov 2024</span>
+                    </div>
+                    <div class="cert-body">
+                        <h3>Fundamentals of Network Communication</h3>
+                        <p>Core principles of network protocols, communication, and data transmission.</p>
+                    </div>
+                    <div class="cert-footer">
+                        <div class="tech-tags">
+                            <span class="tech-tag">Networking</span>
+                            <span class="tech-tag">Protocols</span>
+                        </div>
+                        <button class="btn btn-secondary btn-view">
+                            <span class="btn-icon">👁️</span>
+                            View
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Certificate 4: Coursera - Google -->
+                <div class="cert-card" data-cert-img="assets/cert-google.jpg" data-category="networking">
+                    <div class="cert-header">
+                        <span class="cert-provider">Google</span>
+                        <span class="cert-date">Sep 2024</span>
+                    </div>
+                    <div class="cert-body">
+                        <h3>The Bits and Bytes of Computer Networking</h3>
+                        <p>Foundation of computer networking, covering layers, protocols, and troubleshooting.</p>
+                    </div>
+                    <div class="cert-footer">
+                        <div class="tech-tags">
+                            <span class="tech-tag">Google Cloud</span>
+                            <span class="tech-tag">Networking</span>
+                        </div>
+                        <button class="btn btn-secondary btn-view">
+                            <span class="btn-icon">👁️</span>
+                            View
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Certificate 5: Coursera - IBM -->
+                <div class="cert-card" data-cert-img="assets/cert-ibm.jpg" data-category="systems">
+                    <div class="cert-header">
+                        <span class="cert-provider">IBM</span>
+                        <span class="cert-date">Sep 2024</span>
+                    </div>
+                    <div class="cert-body">
+                        <h3>Introduction to Hardware and Operating Systems</h3>
+                        <p>Understanding computer hardware components and the fundamentals of operating systems.</p>
+                    </div>
+                    <div class="cert-footer">
+                        <div class="tech-tags">
+                            <span class="tech-tag">Hardware</span>
+                            <span class="tech-tag">OS</span>
+                        </div>
+                        <button class="btn btn-secondary btn-view">
+                            <span class="btn-icon">👁️</span>
+                            View
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Experience Section -->
     <section id="experience" class="experience section">
         <div class="container">
@@ -491,6 +622,15 @@
             <p class="footer-tagline">Breaking systems to build better defenses.</p>
         </div>
     </footer>
+
+    <!-- Certificate Modal -->
+    <div id="cert-modal" class="cert-modal">
+        <span class="modal-close">&times;</span>
+        <div class="modal-content-wrapper">
+            <img class="modal-content" id="modal-img" alt="Certificate View">
+            <div id="modal-caption"></div>
+        </div>
+    </div>
 
     <!-- JavaScript -->
     <script src="script.js"></script>

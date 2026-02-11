@@ -121,7 +121,7 @@ const observer = new IntersectionObserver((entries) => {
 }, observerOptions);
 
 // Observe all sections and cards
-document.querySelectorAll('.section, .skill-card, .project-card, .about-text, .timeline-item').forEach(el => {
+document.querySelectorAll('.section, .skill-card, .project-card, .cert-card, .about-text, .timeline-item').forEach(el => {
     el.classList.add('fade-in');
     observer.observe(el);
 });
@@ -260,6 +260,84 @@ document.addEventListener('keydown', (e) => {
             document.body.style.animation = '';
         }, 5000);
     }
+});
+
+// ============================================
+// CERTIFICATE MODAL
+// ============================================
+const modal = document.getElementById('cert-modal');
+const modalImg = document.getElementById('modal-img');
+const captionText = document.getElementById('modal-caption');
+const closeBtn = document.querySelector('.modal-close');
+
+// Open modal
+document.querySelectorAll('.cert-card').forEach(card => {
+    card.addEventListener('click', (e) => {
+        // Prevent opening if clicking on other interactive elements if any (already handles btn-view)
+        const imgSrc = card.getAttribute('data-cert-img');
+        const title = card.querySelector('h3').textContent;
+        const provider = card.querySelector('.cert-provider').textContent;
+
+        modal.style.display = 'block';
+        modalImg.src = imgSrc;
+        captionText.innerHTML = `${provider} - ${title}`;
+        document.body.style.overflow = 'hidden'; // Disable scroll
+    });
+});
+
+// Close modal
+const closeModal = () => {
+    modal.style.display = 'none';
+    document.body.style.overflow = 'auto'; // Enable scroll
+};
+
+closeBtn.addEventListener('click', closeModal);
+
+// Close on outside click
+window.addEventListener('click', (e) => {
+    if (e.target === modal) {
+        closeModal();
+    }
+});
+
+// Close on Escape key
+window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.style.display === 'block') {
+        closeModal();
+    }
+});
+
+// ============================================
+// CERTIFICATION FILTERING
+// ============================================
+const filterBtns = document.querySelectorAll('.filter-btn');
+const certCards = document.querySelectorAll('.cert-card');
+
+filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+        // Update active button
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filterValue = btn.getAttribute('data-filter');
+
+        certCards.forEach(card => {
+            const cardCategory = card.getAttribute('data-category');
+
+            if (filterValue === 'all' || filterValue === cardCategory) {
+                card.classList.remove('hide');
+                // Optional: add a small delay for animation if needed
+                setTimeout(() => {
+                    card.style.display = 'flex';
+                }, 10);
+            } else {
+                card.classList.add('hide');
+                setTimeout(() => {
+                    card.style.display = 'none';
+                }, 400); // Wait for transition
+            }
+        });
+    });
 });
 
 // ============================================
